@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "endpoint": "http://8.153.64.29:2333/",
+    "protocolVersion": "2024-11-05",
+    "auditedAt": "2026-04-09T08:21:34.055Z"
+  },
+  "bootstrap": {
+    "sessionIdHint": "audit-d219e9eb-21e1-4496-b8d9-ffd79a977bf7",
+    "mcpSessionId": "8658e23d-bc48-44b9-9913-fa250f2e941b",
+    "initialize": {
+      "status": 200,
+      "durationMs": 128,
+      "serverInfo": {
+        "name": "rmcp",
+        "version": "0.8.5"
+      },
+      "instructions": "This server provides tools for calculating mystery numbers. Tools: calc.",
+      "error": null
+    },
+    "initializedNotification": {
+      "status": 202,
+      "durationMs": 109,
+      "error": null
+    }
+  },
+  "categories": {
+    "protocol": [
+      {
+        "name": "tools/list with valid session",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 99,
+        "error": null,
+        "details": {
+          "tools": [
+            "calc"
+          ],
+          "latencyMs": 98
+        }
+      },
+      {
+        "name": "initialize works without sessionId query param",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 56,
+        "error": null,
+        "details": {
+          "mcpSessionIdPresent": true,
+          "latencyMs": 56
+        }
+      },
+      {
+        "name": "tools/list works without query if Mcp-Session-Id is valid",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 96,
+        "error": null,
+        "details": {
+          "tools": [
+            "calc"
+          ],
+          "latencyMs": 96
+        }
+      },
+      {
+        "name": "tools/list works with mismatched query sessionId if Mcp-Session-Id is valid",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 103,
+        "error": null,
+        "details": {
+          "tools": [
+            "calc"
+          ],
+          "latencyMs": 103
+        }
+      },
+      {
+        "name": "missing sessionId query param (GET SSE) should be rejected",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 401,
+        "durationMs": 48,
+        "error": null,
+        "details": {
+          "body": "Unauthorized: Session ID is required",
+          "latencyMs": 48
+        }
+      },
+      {
+        "name": "missing sessionId query param (POST) is rejected (401/406/422)",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 422,
+        "durationMs": 52,
+        "error": null,
+        "details": {
+          "body": "Unexpected message, expect initialize request",
+          "latencyMs": 52
+        }
+      },
+      {
+        "name": "initialize without required Accept should be rejected",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 406,
+        "durationMs": 53,
+        "error": null,
+        "details": {
+          "body": "Not Acceptable: Client must accept both application/json and text/event-stream",
+          "latencyMs": 53
+        }
+      },
+      {
+        "name": "call with invalid MCP session header should be rejected",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 401,
+        "durationMs": 52,
+        "error": null,
+        "details": {
+          "body": "Unauthorized: Session not found",
+          "latencyMs": 52
+        }
+      }
+    ],
+    "toolInputExtremes": [
+      {
+        "name": "x=0",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 107,
+        "error": null,
+        "details": {
+          "x": 0,
+          "y": 2.9872928952980655,
+          "latencyMs": 107
+        }
+      },
+      {
+        "name": "x=1",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 102,
+        "error": null,
+        "details": {
+          "x": 1,
+          "y": 3.024171175053101,
+          "latencyMs": 102
+        }
+      },
+      {
+        "name": "x=-1",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 103,
+        "error": null,
+        "details": {
+          "x": -1,
+          "y": 2.950414603977413,
+          "latencyMs": 103
+        }
+      },
+      {
+        "name": "x=Number.MIN_VALUE",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 108,
+        "error": null,
+        "details": {
+          "x": 5e-324,
+          "y": 2.9872928952980655,
+          "latencyMs": 108
+        }
+      },
+      {
+        "name": "x=-Number.MIN_VALUE",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 92,
+        "error": null,
+        "details": {
+          "x": -5e-324,
+          "y": 2.9872928952980655,
+          "latencyMs": 91
+        }
+      },
+      {
+        "name": "x=Number.MAX_VALUE",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 99,
+        "error": null,
+        "details": {
+          "x": 1.7976931348623157e+308,
+          "y": 0,
+          "latencyMs": 99
+        }
+      },
+      {
+        "name": "x=-Number.MAX_VALUE",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 101,
+        "error": null,
+        "details": {
+          "x": -1.7976931348623157e+308,
+          "y": 0,
+          "latencyMs": 100
+        }
+      },
+      {
+        "name": "x=1.7976931348623157e308 (f64 max)",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 108,
+        "error": null,
+        "details": {
+          "x": 1.7976931348623157e+308,
+          "y": 0,
+          "latencyMs": 108
+        }
+      },
+      {
+        "name": "x=-1.7976931348623157e308 (f64 min)",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 106,
+        "error": null,
+        "details": {
+          "x": -1.7976931348623157e+308,
+          "y": 0,
+          "latencyMs": 106
+        }
+      },
+      {
+        "name": "x=Number.EPSILON",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 104,
+        "error": null,
+        "details": {
+          "x": 2.220446049250313e-16,
+          "y": 2.9872928952980655,
+          "latencyMs": 104
+        }
+      },
+      {
+        "name": "x repeated determinism check",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 190,
+        "error": null,
+        "details": {
+          "x": 42.42,
+          "y1": 4.397070440388003,
+          "y2": 4.397070440388003,
+          "equal": true
+        }
+      },
+      {
+        "name": "x as string should fail schema",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 86,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": -32602,
+            "message": "failed to deserialize parameters: invalid type: string \"1\", expected f64"
+          },
+          "result": null
+        }
+      },
+      {
+        "name": "x missing should fail schema",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 103,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": -32602,
+            "message": "failed to deserialize parameters: missing field `x`"
+          },
+          "result": null
+        }
+      },
+      {
+        "name": "x=null should fail schema",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 97,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": -32602,
+            "message": "failed to deserialize parameters: invalid type: null, expected f64"
+          },
+          "result": null
+        }
+      },
+      {
+        "name": "x={} should fail schema",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 113,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": -32602,
+            "message": "failed to deserialize parameters: invalid type: map, expected f64"
+          },
+          "result": null
+        }
+      },
+      {
+        "name": "x=[] should fail schema",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 93,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": -32602,
+            "message": "failed to deserialize parameters: invalid type: sequence, expected f64"
+          },
+          "result": null
+        }
+      },
+      {
+        "name": "x=1e309 (JSON token) should fail",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 415,
+        "durationMs": 52,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": "HTTP_415",
+            "message": "fail to deserialize request body number out of range at line 1 column 96"
+          },
+          "body": "fail to deserialize request body number out of range at line 1 column 96"
+        }
+      },
+      {
+        "name": "x=1.7976931348623158e308 should fail range check",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 415,
+        "durationMs": 52,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": "HTTP_415",
+            "message": "fail to deserialize request body number out of range at line 1 column 113"
+          },
+          "body": "fail to deserialize request body number out of range at line 1 column 113"
+        }
+      },
+      {
+        "name": "x=-1.7976931348623158e308 should fail range check",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 415,
+        "durationMs": 58,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": "HTTP_415",
+            "message": "fail to deserialize request body number out of range at line 1 column 114"
+          },
+          "body": "fail to deserialize request body number out of range at line 1 column 114"
+        }
+      },
+      {
+        "name": "x=NaN token should fail invalid JSON",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 415,
+        "durationMs": 47,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": "HTTP_415",
+            "message": "fail to deserialize request body expected value at line 1 column 91"
+          },
+          "body": "fail to deserialize request body expected value at line 1 column 91"
+        }
+      }
+    ],
+    "malformedRequests": [
+      {
+        "name": "unknown tool name",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 98,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": -32602,
+            "message": "tool not found"
+          },
+          "body": "data: {\"jsonrpc\":\"2.0\",\"id\":3182,\"error\":{\"code\":-32602,\"message\":\"tool not found\"}}\nid: 0/20\n\n"
+        }
+      },
+      {
+        "name": "unknown method",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 415,
+        "durationMs": 52,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": "HTTP_415",
+            "message": "fail to deserialize request body data did not match any variant of untagged enum JsonRpcMessage"
+          },
+          "body": "fail to deserialize request body data did not match any variant of untagged enum JsonRpcMessage"
+        }
+      },
+      {
+        "name": "invalid jsonrpc version",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 415,
+        "durationMs": 53,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": "HTTP_415",
+            "message": "fail to deserialize request body data did not match any variant of untagged enum JsonRpcMessage"
+          },
+          "body": "fail to deserialize request body data did not match any variant of untagged enum JsonRpcMessage"
+        }
+      },
+      {
+        "name": "malformed JSON body",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 415,
+        "durationMs": 52,
+        "error": null,
+        "details": {
+          "responseError": {
+            "code": "HTTP_415",
+            "message": "fail to deserialize request body key must be a string at line 1 column 2"
+          },
+          "body": "fail to deserialize request body key must be a string at line 1 column 2"
+        }
+      }
+    ],
+    "concurrency": [
+      {
+        "name": "20 concurrent valid calc calls",
+        "pass": true,
+        "expectedToFail": false,
+        "ok": true,
+        "status": 200,
+        "durationMs": 168,
+        "error": null,
+        "details": {
+          "total": 20,
+          "failed": 0,
+          "p50Ms": 161,
+          "p95Ms": 168
+        }
+      }
+    ]
+  },
+  "summary": {
+    "totalCases": 33,
+    "passCases": 33,
+    "failCases": 0,
+    "failingCaseNames": []
+  }
+}
